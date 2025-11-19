@@ -1,0 +1,200 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="max-w-4xl mx-auto bg-slate-950 rounded-3xl border border-slate-800 shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 bg-gradient-to-r from-slate-900 to-emerald-600 flex items-center justify-between gap-2"
+    >
+      <div class="space-y-1">
+        <h2 class="text-xl font-semibold flex items-center gap-2 text-slate-50">
+          <span
+            class="w-8 h-8 rounded-xl bg-slate-950/40 flex items-center justify-center"
+          >
+            <i class="pi pi-wallet text-emerald-200 text-sm"></i>
+          </span>
+          Editar pago
+        </h2>
+        <p class="text-xs text-emerald-100">
+          Modifica la información del pago seleccionado.
+        </p>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div
+      *ngIf="loading"
+      class="flex justify-center items-center py-10 bg-slate-950"
+    >
+      <i class="pi pi-spin pi-spinner text-emerald-300 text-3xl"></i>
+    </div>
+
+    <!-- Form -->
+    <form
+      *ngIf="!loading"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="px-6 py-6 space-y-6 bg-slate-950"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cliente -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Cliente *
+          </label>
+          <p-select
+            formControlName="customer_id"
+            [options]="customerList"
+            optionLabel="first_name"
+            optionValue="id"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          >
+            <ng-template pTemplate="selectedItem" let-c>
+              <span *ngIf="c">
+                {{ c.first_name }} {{ c.last_name }} — {{ c.document_id }}
+              </span>
+            </ng-template>
+            <ng-template pTemplate="item" let-c>
+              <div class="flex flex-col text-xs">
+                <span class="font-medium">
+                  {{ c.first_name }} {{ c.last_name }}
+                </span>
+                <span class="text-slate-400">
+                  {{ c.document_id }} · {{ c.email }}
+                </span>
+              </div>
+            </ng-template>
+          </p-select>
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('customer_id')"
+          >
+            {{ getFieldError('customer_id') }}
+          </small>
+        </div>
+
+        <!-- Monto -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Monto *
+          </label>
+          <input
+            pInputText
+            type="number"
+            step="0.01"
+            formControlName="amount"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            [class.ng-invalid]="form.get('amount')?.invalid && form.get('amount')?.touched"
+          />
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('amount')"
+          >
+            {{ getFieldError('amount') }}
+          </small>
+        </div>
+
+        <!-- Método -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Método de pago *
+          </label>
+          <p-select
+            formControlName="method"
+            [options]="methodOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+
+        <!-- Referencia -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Código / referencia
+          </label>
+          <input
+            pInputText
+            formControlName="reference_code"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+          />
+        </div>
+
+        <!-- Estado del pago -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Estado del pago *
+          </label>
+          <p-select
+            formControlName="payment_status"
+            [options]="paymentStatusOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+
+        <!-- Estado general -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Estado *
+          </label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-end mt-4">
+        <div class="flex gap-3">
+          <button
+            pButton
+            type="button"
+            class="p-button-outlined p-button-sm border-slate-600 text-slate-200"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancel()"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="submit"
+            class="p-button-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 border-0"
+            label="Actualizar pago"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <p-toast></p-toast>
+</div>

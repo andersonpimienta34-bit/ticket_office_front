@@ -1,0 +1,198 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="w-full max-w-6xl mx-auto bg-slate-950 border border-slate-800 rounded-3xl shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 border-b border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-700"
+    >
+      <div class="space-y-1">
+        <div
+          class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/40"
+        >
+          <i class="pi pi-wallet text-emerald-200 text-xs"></i>
+          <span
+            class="text-[11px] font-medium text-emerald-100 uppercase tracking-wide"
+          >
+            Pagos
+          </span>
+        </div>
+
+        <h2
+          class="text-xl md:text-2xl font-semibold text-slate-50 flex items-center gap-2"
+        >
+          Pagos
+        </h2>
+        <p class="text-xs md:text-sm text-slate-300">
+          Controla los pagos realizados por los clientes de R-Ticket.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 self-stretch md:self-auto">
+        <div class="hidden md:flex flex-col text-right text-xs text-slate-200">
+          <span>Total pagos</span>
+          <span class="text-lg font-semibold text-emerald-300">
+            {{ (payments || [])?.length || 0 }}
+          </span>
+        </div>
+
+        <p-button
+          label="Nuevo pago"
+          icon="pi pi-plus"
+          [routerLink]="['/payments/create']"
+          styleClass="p-button-rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 border-0 text-sm"
+        ></p-button>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="px-4 pb-4 pt-3 bg-slate-100">
+      <p-table
+        [value]="payments"
+        [loading]="loading"
+        [paginator]="true"
+        [rows]="10"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} pagos"
+        [rowsPerPageOptions]="[5, 10, 25]"
+        dataKey="id"
+        [rowHover]="true"
+        styleClass="p-datatable-sm"
+        [tableStyle]="{ 'min-width': '70rem', 'background-color': 'white' }"
+      >
+        <ng-template pTemplate="header">
+          <tr class="bg-slate-900">
+            <th class="text-emerald-200 text-[11px] uppercase tracking-wide py-3">
+              ID
+            </th>
+            <th class="text-emerald-200 text-[11px] uppercase tracking-wide py-3">
+              CLIENTE
+            </th>
+            <th class="text-emerald-200 text-[11px] uppercase tracking-wide py-3">
+              DOCUMENTO
+            </th>
+            <th class="text-emerald-200 text-[11px] uppercase tracking-wide py-3">
+              MONTO
+            </th>
+            <th class="text-emerald-200 text-[11px] uppercase tracking-wide py-3">
+              MÉTODO
+            </th>
+            <th class="text-emerald-200 text-[11px] uppercase tracking-wide py-3">
+              ESTADO PAGO
+            </th>
+            <th class="text-emerald-200 text-[11px] uppercase tracking-wide py-3">
+              ESTADO
+            </th>
+            <th
+              class="text-center text-emerald-200 text-[11px] uppercase tracking-wide py-3"
+            >
+              ACCIONES
+            </th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-payment>
+          <tr class="bg-white hover:bg-slate-50 transition-colors">
+            <td class="text-xs text-slate-700 font-mono py-3">
+              #{{ payment.id }}
+            </td>
+
+            <td class="text-sm font-semibold text-slate-900 py-3">
+              {{ payment.customer?.first_name }} {{ payment.customer?.last_name }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ payment.customer?.document_id }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ payment.amount | currency : 'COP':'symbol-narrow':'1.0-0' }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ getMethodLabel(payment.method) }}
+            </td>
+
+            <td class="py-3">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                [ngClass]="getPaymentStatusClasses(payment.payment_status)"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full"
+                  [ngClass]="
+                    payment.payment_status === 'completed'
+                      ? 'bg-emerald-500'
+                      : payment.payment_status === 'pending'
+                      ? 'bg-amber-500'
+                      : payment.payment_status === 'failed'
+                      ? 'bg-rose-500'
+                      : 'bg-sky-500'
+                  "
+                ></span>
+                {{ getPaymentStatusLabel(payment.payment_status) }}
+              </span>
+            </td>
+
+            <td class="py-3">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                [ngClass]="getStatusClasses(payment.status)"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full"
+                  [ngClass]="
+                    payment.status === 'active'
+                      ? 'bg-emerald-500'
+                      : 'bg-zinc-500'
+                  "
+                ></span>
+                {{ getStatusLabel(payment.status) }}
+              </span>
+            </td>
+
+            <td class="text-center py-3">
+              <div class="flex justify-center gap-1.5">
+                <p-button
+                  icon="pi pi-pencil"
+                  [routerLink]="['/payments/update', payment.id]"
+                  styleClass="p-button-rounded p-button-text text-emerald-600 hover:bg-emerald-50"
+                  pTooltip="Editar"
+                  tooltipPosition="top"
+                ></p-button>
+
+                <p-button
+                  icon="pi pi-trash"
+                  (onClick)="confirmDelete(payment)"
+                  styleClass="p-button-rounded p-button-text text-red-500 hover:bg-red-50"
+                  pTooltip="Eliminar"
+                  tooltipPosition="top"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="8" class="text-center p-6 bg-white">
+              <div class="flex flex-col items-center gap-3 text-slate-500">
+                <i class="pi pi-wallet text-4xl text-slate-300"></i>
+                <span class="text-sm">No se encontraron pagos</span>
+                <p-button
+                  label="Registrar primer pago"
+                  icon="pi pi-plus"
+                  [routerLink]="['/payments/create']"
+                  styleClass="p-button-sm p-button-outlined border-emerald-500 text-emerald-500"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+
+  <p-confirmDialog></p-confirmDialog>
+  <p-toast></p-toast>
+</div>

@@ -1,0 +1,93 @@
+<header class="w-full bg-slate-950 border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+
+    <!-- LOGO + TITLE -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center shadow-md">
+        <i class="pi pi-ticket text-slate-950 text-xl"></i>
+      </div>
+
+      <div class="leading-tight">
+        <span class="text-lg font-semibold text-slate-100 tracking-wide">
+          R-Ticket
+        </span>
+        <p class="text-[11px] text-slate-400 -mt-0.5">Sistema de boletería</p>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="hidden md:flex items-center gap-2">
+      <!-- Cada link tiene cursor-pointer + padding + fondo al hover -->
+
+      <a
+        routerLink="/categories"
+        class="cursor-pointer text-slate-300 text-sm px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-emerald-400 transition-colors"
+      >
+        Categorías
+      </a>
+
+      <a
+        routerLink="/events"
+        class="cursor-pointer text-slate-300 text-sm px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-emerald-400 transition-colors"
+      >
+        Eventos
+      </a>
+
+      <a
+        routerLink="/shows"
+        class="cursor-pointer text-slate-300 text-sm px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-emerald-400 transition-colors"
+      >
+        Funciones
+      </a>
+
+      <a
+        routerLink="/tickets"
+        class="cursor-pointer text-slate-300 text-sm px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-emerald-400 transition-colors"
+      >
+        Tickets
+      </a>
+
+      <a
+        routerLink="/customers"
+        class="cursor-pointer text-slate-300 text-sm px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-emerald-400 transition-colors"
+      >
+        Clientes
+      </a>
+
+      <a
+        routerLink="/payments"
+        class="cursor-pointer text-slate-300 text-sm px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-emerald-400 transition-colors"
+      >
+        Pagos
+      </a>
+
+      <a
+        routerLink="/promotions"
+        class="cursor-pointer text-slate-300 text-sm px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-emerald-400 transition-colors"
+      >
+        Promociones
+      </a>
+
+      <a
+        routerLink="/checkins"
+        class="cursor-pointer text-slate-300 text-sm px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-emerald-400 transition-colors"
+      >
+        Checkins
+      </a>
+    </nav>
+
+    <!-- USER AREA -->
+    <div class="flex items-center gap-3">
+      <div class="hidden md:flex flex-col leading-tight text-right">
+        <span class="text-slate-200 text-sm font-medium">Administrador</span>
+        <span class="text-slate-500 text-[11px]">admin@rticket.com</span>
+      </div>
+
+      <div
+        class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700"
+      >
+        <i class="pi pi-user text-slate-300"></i>
+      </div>
+    </div>
+  </div>
+</header>

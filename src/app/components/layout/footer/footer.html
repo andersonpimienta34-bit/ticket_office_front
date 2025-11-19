@@ -1,0 +1,40 @@
+<footer class="w-full bg-slate-950 border-t border-slate-800 mt-6">
+  <div class="max-w-7xl mx-auto px-5 py-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+
+      <!-- LEFT -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center">
+          <i class="pi pi-ticket text-slate-950 text-base"></i>
+        </div>
+        <span class="text-slate-300 text-sm">
+          © {{ year }} R-Ticket · Todos los derechos reservados
+        </span>
+      </div>
+
+      <!-- RIGHT LINKS -->
+      <div class="flex items-center gap-4 text-sm">
+        <a
+          routerLink="/customers"
+          class="cursor-pointer text-slate-400 hover:text-emerald-400 transition-colors"
+        >
+          Soporte / Clientes
+        </a>
+
+        <a
+          routerLink="/events"
+          class="cursor-pointer text-slate-400 hover:text-emerald-400 transition-colors"
+        >
+          Panel de eventos
+        </a>
+
+        <a
+          routerLink="/payments"
+          class="cursor-pointer text-slate-400 hover:text-emerald-400 transition-colors"
+        >
+          Ventas y pagos
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

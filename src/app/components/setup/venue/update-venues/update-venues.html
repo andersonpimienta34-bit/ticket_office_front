@@ -1,0 +1,155 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="max-w-4xl mx-auto bg-slate-950 rounded-3xl border border-slate-800 shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 bg-gradient-to-r from-slate-900 to-indigo-600 flex items-center justify-between gap-2"
+    >
+      <div class="space-y-1">
+        <h2 class="text-xl font-semibold flex items-center gap-2 text-slate-50">
+          <span
+            class="w-8 h-8 rounded-xl bg-slate-950/40 flex items-center justify-center"
+          >
+            <i class="pi pi-building text-indigo-200 text-sm"></i>
+          </span>
+          Editar lugar
+        </h2>
+        <p class="text-xs text-indigo-100">
+          Modifica la información del lugar seleccionado.
+        </p>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div
+      *ngIf="loading"
+      class="flex justify-center items-center py-10 bg-slate-950"
+    >
+      <i class="pi pi-spin pi-spinner text-indigo-300 text-3xl"></i>
+    </div>
+
+    <!-- Form -->
+    <form
+      *ngIf="!loading"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="px-6 py-6 space-y-6 bg-slate-950"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Nombre -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Nombre *
+          </label>
+          <input
+            pInputText
+            formControlName="name"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            [class.ng-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+          />
+          <small class="text-red-400 mt-1 text-xs" *ngIf="getFieldError('name')">
+            {{ getFieldError('name') }}
+          </small>
+        </div>
+
+        <!-- Ciudad -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Ciudad
+          </label>
+          <input
+            pInputText
+            formControlName="city"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+          />
+        </div>
+
+        <!-- Dirección -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Dirección *
+          </label>
+          <input
+            pInputText
+            formControlName="address"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            [class.ng-invalid]="form.get('address')?.invalid && form.get('address')?.touched"
+          />
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('address')"
+          >
+            {{ getFieldError('address') }}
+          </small>
+        </div>
+
+        <!-- Capacidad -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Capacidad (personas) *
+          </label>
+          <input
+            pInputText
+            type="number"
+            formControlName="capacity"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            min="1"
+          />
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('capacity')"
+          >
+            {{ getFieldError('capacity') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Estado *
+          </label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-end mt-4">
+        <div class="flex gap-3">
+          <button
+            pButton
+            type="button"
+            class="p-button-outlined p-button-sm border-slate-600 text-slate-200"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancel()"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="submit"
+            class="p-button-sm bg-indigo-500 hover:bg-indigo-400 text-slate-950 border-0"
+            label="Actualizar lugar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <p-toast></p-toast>
+</div>

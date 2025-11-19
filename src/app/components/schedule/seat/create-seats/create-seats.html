@@ -1,0 +1,188 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="max-w-4xl mx-auto bg-slate-950 rounded-3xl border border-slate-800 shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 bg-gradient-to-r from-teal-600 to-slate-900 flex items-center justify-between gap-2"
+    >
+      <div class="space-y-1">
+        <h2 class="text-xl font-semibold flex items-center gap-2 text-slate-50">
+          <span
+            class="w-8 h-8 rounded-xl bg-slate-950/40 flex items-center justify-center"
+          >
+            <i class="pi pi-th-large text-teal-200 text-sm"></i>
+          </span>
+          Crear asiento
+        </h2>
+        <p class="text-xs text-teal-100">
+          Registra un nuevo asiento dentro de una función específica.
+        </p>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="px-6 py-6 space-y-6 bg-slate-950"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Función -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Función *
+          </label>
+          <p-select
+            formControlName="show_id"
+            [options]="showList"
+            optionLabel="event.name"
+            optionValue="id"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('show_id')"
+          >
+            {{ getFieldError('show_id') }}
+          </small>
+        </div>
+
+        <!-- Fila -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Fila *
+          </label>
+          <input
+            pInputText
+            formControlName="row"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            placeholder="Ej: A"
+            [class.ng-invalid]="form.get('row')?.invalid && form.get('row')?.touched"
+          />
+          <small class="text-red-400 mt-1 text-xs" *ngIf="getFieldError('row')">
+            {{ getFieldError('row') }}
+          </small>
+        </div>
+
+        <!-- Número -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Número *
+          </label>
+          <input
+            pInputText
+            formControlName="number"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            placeholder="Ej: 10"
+            [class.ng-invalid]="form.get('number')?.invalid && form.get('number')?.touched"
+          />
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('number')"
+          >
+            {{ getFieldError('number') }}
+          </small>
+        </div>
+
+        <!-- Tipo de asiento -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Tipo de asiento
+          </label>
+          <input
+            pInputText
+            formControlName="seat_type"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            placeholder="Ej: VIP, General, Balcón..."
+          />
+        </div>
+
+        <!-- Modificador de precio -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Modificador de precio
+          </label>
+          <input
+            pInputText
+            type="number"
+            step="0.01"
+            formControlName="base_price_modifier"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            placeholder="Ej: 0.15 para +15%"
+          />
+        </div>
+
+        <!-- Estado del asiento -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Estado del asiento *
+          </label>
+          <p-select
+            formControlName="seat_status"
+            [options]="seatStatusOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+
+        <!-- Estado general -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Estado *
+          </label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-end mt-4">
+        <div class="flex gap-3">
+          <button
+            pButton
+            type="button"
+            class="p-button-outlined p-button-sm border-slate-600 text-slate-200"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancel()"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="submit"
+            class="p-button-sm bg-teal-500 hover:bg-teal-400 text-slate-950 border-0"
+            label="Guardar asiento"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <p-toast></p-toast>
+</div>

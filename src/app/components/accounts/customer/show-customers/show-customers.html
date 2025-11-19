@@ -1,0 +1,174 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="w-full max-w-6xl mx-auto bg-slate-950 border border-slate-800 rounded-3xl shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 border-b border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-gradient-to-r from-slate-950 via-slate-900 to-sky-700"
+    >
+      <div class="space-y-1">
+        <div
+          class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/40"
+        >
+          <i class="pi pi-users text-sky-200 text-xs"></i>
+          <span
+            class="text-[11px] font-medium text-sky-100 uppercase tracking-wide"
+          >
+            Clientes
+          </span>
+        </div>
+
+        <h2
+          class="text-xl md:text-2xl font-semibold text-slate-50 flex items-center gap-2"
+        >
+          Clientes
+        </h2>
+        <p class="text-xs md:text-sm text-slate-300">
+          Gestión de clientes de R-Ticket para compras y reservas.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 self-stretch md:self-auto">
+        <div class="hidden md:flex flex-col text-right text-xs text-slate-200">
+          <span>Total clientes</span>
+          <span class="text-lg font-semibold text-sky-300">
+            {{ (customers || [])?.length || 0 }}
+          </span>
+        </div>
+
+        <p-button
+          label="Nuevo cliente"
+          icon="pi pi-plus"
+          [routerLink]="['/customers/create']"
+          styleClass="p-button-rounded bg-sky-500 hover:bg-sky-400 text-slate-950 border-0 text-sm"
+        ></p-button>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="px-4 pb-4 pt-3 bg-slate-100">
+      <p-table
+        [value]="customers"
+        [loading]="loading"
+        [paginator]="true"
+        [rows]="10"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} clientes"
+        [rowsPerPageOptions]="[5, 10, 25]"
+        dataKey="id"
+        [rowHover]="true"
+        styleClass="p-datatable-sm"
+        [tableStyle]="{ 'min-width': '65rem', 'background-color': 'white' }"
+      >
+        <ng-template pTemplate="header">
+          <tr class="bg-slate-900">
+            <th class="text-sky-200 text-[11px] uppercase tracking-wide py-3">
+              ID
+            </th>
+            <th class="text-sky-200 text-[11px] uppercase tracking-wide py-3">
+              NOMBRE
+            </th>
+            <th class="text-sky-200 text-[11px] uppercase tracking-wide py-3">
+              DOCUMENTO
+            </th>
+            <th class="text-sky-200 text-[11px] uppercase tracking-wide py-3">
+              EMAIL
+            </th>
+            <th class="text-sky-200 text-[11px] uppercase tracking-wide py-3">
+              TELÉFONO
+            </th>
+            <th class="text-sky-200 text-[11px] uppercase tracking-wide py-3">
+              ESTADO
+            </th>
+            <th
+              class="text-center text-sky-200 text-[11px] uppercase tracking-wide py-3"
+            >
+              ACCIONES
+            </th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-customer>
+          <tr class="bg-white hover:bg-slate-50 transition-colors">
+            <td class="text-xs text-slate-700 font-mono py-3">
+              #{{ customer.id }}
+            </td>
+
+            <td class="text-sm font-semibold text-slate-900 py-3">
+              {{ customer.first_name }} {{ customer.last_name }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ customer.document_id }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ customer.email }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ customer.phone || '—' }}
+            </td>
+
+            <td class="py-3">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                [ngClass]="getStatusClasses(customer.status)"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full"
+                  [ngClass]="
+                    customer.status === 'active'
+                      ? 'bg-emerald-500'
+                      : 'bg-zinc-500'
+                  "
+                ></span>
+                {{ getStatusLabel(customer.status) }}
+              </span>
+            </td>
+
+            <td class="text-center py-3">
+              <div class="flex justify-center gap-1.5">
+                <p-button
+                  icon="pi pi-pencil"
+                  [routerLink]="['/customers/update', customer.id]"
+                  styleClass="p-button-rounded p-button-text text-sky-600 hover:bg-sky-50"
+                  pTooltip="Editar"
+                  tooltipPosition="top"
+                ></p-button>
+
+                <p-button
+                  icon="pi pi-trash"
+                  (onClick)="confirmDelete(customer)"
+                  styleClass="p-button-rounded p-button-text text-red-500 hover:bg-red-50"
+                  pTooltip="Eliminar"
+                  tooltipPosition="top"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" class="text-center p-6 bg-white">
+              <div class="flex flex-col items-center gap-3 text-slate-500">
+                <i class="pi pi-users text-4xl text-slate-300"></i>
+                <span class="text-sm">No se encontraron clientes</span>
+                <p-button
+                  label="Crear primer cliente"
+                  icon="pi pi-plus"
+                  [routerLink]="['/customers/create']"
+                  styleClass="p-button-sm p-button-outlined border-sky-500 text-sky-500"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+
+  <p-confirmDialog></p-confirmDialog>
+  <p-toast></p-toast>
+</div>

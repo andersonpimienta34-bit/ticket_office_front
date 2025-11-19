@@ -1,0 +1,22 @@
+<main class="min-h-screen flex flex-col">
+  <!-- HEADER -->
+  <header>
+    <app-header></app-header>
+  </header>
+
+  <!-- CONTENEDOR CENTRAL (ASIDE + CONTENT) -->
+  <div class="flex flex-1">
+    <aside class="w-64">
+      <app-aside></app-aside>
+    </aside>
+
+    <section class="flex-1">
+      <router-outlet />
+    </section>
+  </div>
+
+  <!-- FOOTER (pegado al fondo pero con altura automática) -->
+  <footer class="mt-auto">
+    <app-footer></app-footer>
+  </footer>
+</main>

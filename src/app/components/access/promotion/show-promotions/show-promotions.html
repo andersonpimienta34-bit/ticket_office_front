@@ -1,0 +1,191 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="w-full max-w-6xl mx-auto bg-slate-950 border border-slate-800 rounded-3xl shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 border-b border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-gradient-to-r from-slate-950 via-slate-900 to-violet-700"
+    >
+      <div class="space-y-1">
+        <div
+          class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/40"
+        >
+          <i class="pi pi-percentage text-violet-200 text-xs"></i>
+          <span
+            class="text-[11px] font-medium text-violet-100 uppercase tracking-wide"
+          >
+            Promociones
+          </span>
+        </div>
+
+        <h2
+          class="text-xl md:text-2xl font-semibold text-slate-50 flex items-center gap-2"
+        >
+          Promociones
+        </h2>
+        <p class="text-xs md:text-sm text-slate-300">
+          Gestiona los códigos de descuento disponibles en R-Ticket.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 self-stretch md:self-auto">
+        <div class="hidden md:flex flex-col text-right text-xs text-slate-200">
+          <span>Total promociones</span>
+          <span class="text-lg font-semibold text-violet-300">
+            {{ (promotions || [])?.length || 0 }}
+          </span>
+        </div>
+
+        <p-button
+          label="Nueva promoción"
+          icon="pi pi-plus"
+          [routerLink]="['/promotions/create']"
+          styleClass="p-button-rounded bg-violet-500 hover:bg-violet-400 text-slate-950 border-0 text-sm"
+        ></p-button>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="px-4 pb-4 pt-3 bg-slate-100">
+      <p-table
+        [value]="promotions"
+        [loading]="loading"
+        [paginator]="true"
+        [rows]="10"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} promociones"
+        [rowsPerPageOptions]="[5, 10, 25]"
+        dataKey="id"
+        [rowHover]="true"
+        styleClass="p-datatable-sm"
+        [tableStyle]="{ 'min-width': '70rem', 'background-color': 'white' }"
+      >
+        <ng-template pTemplate="header">
+          <tr class="bg-slate-900">
+            <th class="text-violet-200 text-[11px] uppercase tracking-wide py-3">
+              ID
+            </th>
+            <th class="text-violet-200 text-[11px] uppercase tracking-wide py-3">
+              NOMBRE
+            </th>
+            <th class="text-violet-200 text-[11px] uppercase tracking-wide py-3">
+              CÓDIGO
+            </th>
+            <th class="text-violet-200 text-[11px] uppercase tracking-wide py-3">
+              DESCUENTO
+            </th>
+            <th class="text-violet-200 text-[11px] uppercase tracking-wide py-3">
+              VIGENCIA
+            </th>
+            <th class="text-violet-200 text-[11px] uppercase tracking-wide py-3">
+              ESTADO
+            </th>
+            <th
+              class="text-center text-violet-200 text-[11px] uppercase tracking-wide py-3"
+            >
+              ACCIONES
+            </th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-promo>
+          <tr class="bg-white hover:bg-slate-50 transition-colors">
+            <td class="text-xs text-slate-700 font-mono py-3">
+              #{{ promo.id }}
+            </td>
+
+            <td class="text-sm font-semibold text-slate-900 py-3">
+              {{ promo.name }}
+            </td>
+
+            <td class="text-xs text-slate-800 font-mono py-3">
+              {{ promo.code }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ promo.discount_percentage }} %
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              <div class="flex flex-col">
+                <span>
+                  Desde
+                  <span class="font-medium">
+                    {{ promo.start_date | date: 'dd/MM/yyyy' }}
+                  </span>
+                </span>
+                <span class="text-[11px] text-slate-500">
+                  Hasta
+                  <span class="font-medium">
+                    {{
+                      promo.end_date
+                        ? (promo.end_date | date: 'dd/MM/yyyy')
+                        : 'Sin fecha de fin'
+                    }}
+                  </span>
+                </span>
+              </div>
+            </td>
+
+            <td class="py-3">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                [ngClass]="getStatusClasses(promo.status)"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full"
+                  [ngClass]="
+                    promo.status === 'active'
+                      ? 'bg-violet-500'
+                      : 'bg-zinc-500'
+                  "
+                ></span>
+                {{ getStatusLabel(promo.status) }}
+              </span>
+            </td>
+
+            <td class="text-center py-3">
+              <div class="flex justify-center gap-1.5">
+                <p-button
+                  icon="pi pi-pencil"
+                  [routerLink]="['/promotions/update', promo.id]"
+                  styleClass="p-button-rounded p-button-text text-violet-600 hover:bg-violet-50"
+                  pTooltip="Editar"
+                  tooltipPosition="top"
+                ></p-button>
+
+                <p-button
+                  icon="pi pi-trash"
+                  (onClick)="confirmDelete(promo)"
+                  styleClass="p-button-rounded p-button-text text-red-500 hover:bg-red-50"
+                  pTooltip="Eliminar"
+                  tooltipPosition="top"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" class="text-center p-6 bg-white">
+              <div class="flex flex-col items-center gap-3 text-slate-500">
+                <i class="pi pi-percentage text-4xl text-slate-300"></i>
+                <span class="text-sm">No se encontraron promociones</span>
+                <p-button
+                  label="Crear primera promoción"
+                  icon="pi pi-plus"
+                  [routerLink]="['/promotions/create']"
+                  styleClass="p-button-sm p-button-outlined border-violet-500 text-violet-500"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+
+  <p-confirmDialog></p-confirmDialog>
+  <p-toast></p-toast>
+</div>

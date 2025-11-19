@@ -1,0 +1,111 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="max-w-4xl mx-auto bg-slate-950 border border-slate-800 rounded-3xl shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 bg-gradient-to-r from-emerald-600 to-slate-900 flex items-center justify-between"
+    >
+      <div>
+        <h2 class="text-xl font-semibold text-slate-50 flex gap-2 items-center">
+          <i class="pi pi-sign-in text-emerald-300"></i>
+          Crear checkin
+        </h2>
+        <p class="text-slate-300 text-xs">
+          Registra el ingreso de un ticket al evento.
+        </p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="px-6 py-6 space-y-6 bg-slate-950"
+    >
+      <!-- Ticket -->
+      <div class="flex flex-col">
+        <label class="text-slate-100 mb-1 text-sm">Ticket *</label>
+        <p-select
+          formControlName="ticket_id"
+          [options]="tickets"
+          optionLabel="ticket_code"
+          optionValue="id"
+          class="w-full"
+          [style]="{
+            'background-color': '#020617',
+            color: '#e5e7eb',
+            border: '1px solid #475569'
+          }"
+        ></p-select>
+      </div>
+
+      <!-- Gate -->
+      <div class="flex flex-col">
+        <label class="text-slate-100 mb-1 text-sm">Gate</label>
+        <input
+          pInputText
+          formControlName="gate"
+          class="bg-slate-900 border border-slate-700 text-slate-100"
+        />
+      </div>
+
+      <!-- Checkin status -->
+      <div class="flex flex-col">
+        <label class="text-slate-100 mb-1 text-sm">Estado checkin *</label>
+        <p-select
+          formControlName="checkin_status"
+          [options]="checkinStatusOptions"
+          optionLabel="label"
+          optionValue="value"
+          class="w-full"
+          [style]="{
+            'background-color': '#020617',
+            color: '#e5e7eb',
+            border: '1px solid #475569'
+          }"
+        ></p-select>
+      </div>
+
+      <!-- Status -->
+      <div class="flex flex-col">
+        <label class="text-slate-100 mb-1 text-sm">Estado *</label>
+        <p-select
+          formControlName="status"
+          [options]="statusOptions"
+          optionLabel="label"
+          optionValue="value"
+          class="w-full"
+          [style]="{
+            'background-color': '#020617',
+            color: '#e5e7eb',
+            border: '1px solid #475569'
+          }"
+        ></p-select>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-end gap-4">
+        <button
+          pButton
+          type="button"
+          label="Cancelar"
+          icon="pi pi-times"
+          class="p-button-outlined border-slate-600 text-slate-200"
+          (click)="cancel()"
+        ></button>
+
+        <button
+          pButton
+          type="submit"
+          label="Crear checkin"
+          icon="pi pi-save"
+          class="bg-emerald-500 text-slate-950 border-0"
+          [loading]="loading"
+        ></button>
+      </div>
+    </form>
+  </div>
+
+  <p-toast></p-toast>
+</div>

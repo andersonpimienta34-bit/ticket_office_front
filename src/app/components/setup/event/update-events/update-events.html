@@ -1,0 +1,199 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="max-w-4xl mx-auto bg-slate-950 rounded-3xl border border-slate-800 shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 bg-gradient-to-r from-slate-900 to-amber-600 flex items-center justify-between gap-2"
+    >
+      <div class="space-y-1">
+        <h2 class="text-xl font-semibold flex items-center gap-2 text-slate-50">
+          <span
+            class="w-8 h-8 rounded-xl bg-slate-950/40 flex items-center justify-center"
+          >
+            <i class="pi pi-megaphone text-amber-200 text-sm"></i>
+          </span>
+          Editar evento
+        </h2>
+        <p class="text-xs text-amber-100">
+          Modifica la información del evento seleccionado.
+        </p>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div
+      *ngIf="loading"
+      class="flex justify-center items-center py-10 bg-slate-950"
+    >
+      <i class="pi pi-spin pi-spinner text-amber-300 text-3xl"></i>
+    </div>
+
+    <!-- Form -->
+    <form
+      *ngIf="!loading"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="px-6 py-6 space-y-6 bg-slate-950"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Nombre -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Nombre *
+          </label>
+          <input
+            pInputText
+            formControlName="name"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            [class.ng-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+          />
+          <small class="text-red-400 mt-1 text-xs" *ngIf="getFieldError('name')">
+            {{ getFieldError('name') }}
+          </small>
+        </div>
+
+        <!-- Categoría -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Categoría *
+          </label>
+          <p-select
+            formControlName="category_id"
+            [options]="categoryList"
+            optionLabel="name"
+            optionValue="id"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('category_id')"
+          >
+            {{ getFieldError('category_id') }}
+          </small>
+        </div>
+
+        <!-- Lugar -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Lugar *
+          </label>
+          <p-select
+            formControlName="venue_id"
+            [options]="venueList"
+            optionLabel="name"
+            optionValue="id"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('venue_id')"
+          >
+            {{ getFieldError('venue_id') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Estado *
+          </label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+
+        <!-- Fecha inicio -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Fecha inicio *
+          </label>
+          <input
+            pInputText
+            type="date"
+            formControlName="start_date"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50"
+          />
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('start_date')"
+          >
+            {{ getFieldError('start_date') }}
+          </small>
+        </div>
+
+        <!-- Fecha fin -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Fecha fin
+          </label>
+          <input
+            pInputText
+            type="date"
+            formControlName="end_date"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50"
+          />
+        </div>
+
+        <!-- Descripción -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Descripción
+          </label>
+          <textarea
+            pInputTextarea
+            formControlName="description"
+            rows="3"
+            class="w-full text-sm resize-y bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-end mt-4">
+        <div class="flex gap-3">
+          <button
+            pButton
+            type="button"
+            class="p-button-outlined p-button-sm border-slate-600 text-slate-200"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancel()"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="submit"
+            class="p-button-sm bg-amber-500 hover:bg-amber-400 text-slate-950 border-0"
+            label="Actualizar evento"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <p-toast></p-toast>
+</div>

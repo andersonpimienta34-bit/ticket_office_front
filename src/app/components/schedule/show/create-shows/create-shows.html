@@ -1,0 +1,169 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="max-w-4xl mx-auto bg-slate-950 rounded-3xl border border-slate-800 shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 bg-gradient-to-r from-violet-600 to-slate-900 flex items-center justify-between gap-2"
+    >
+      <div class="space-y-1">
+        <h2 class="text-xl font-semibold flex items-center gap-2 text-slate-50">
+          <span
+            class="w-8 h-8 rounded-xl bg-slate-950/40 flex items-center justify-center"
+          >
+            <i class="pi pi-clock text-violet-200 text-sm"></i>
+          </span>
+          Crear función
+        </h2>
+        <p class="text-xs text-violet-100">
+          Programa una nueva fecha y hora para uno de tus eventos.
+        </p>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="px-6 py-6 space-y-6 bg-slate-950"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Evento -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Evento *
+          </label>
+          <p-select
+            formControlName="event_id"
+            [options]="eventList"
+            optionLabel="name"
+            optionValue="id"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('event_id')"
+          >
+            {{ getFieldError('event_id') }}
+          </small>
+        </div>
+
+        <!-- Lugar -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Lugar *
+          </label>
+          <p-select
+            formControlName="venue_id"
+            [options]="venueList"
+            optionLabel="name"
+            optionValue="id"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('venue_id')"
+          >
+            {{ getFieldError('venue_id') }}
+          </small>
+        </div>
+
+        <!-- Fecha y hora -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Fecha y hora *
+          </label>
+          <input
+            pInputText
+            type="datetime-local"
+            formControlName="show_datetime"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50"
+          />
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('show_datetime')"
+          >
+            {{ getFieldError('show_datetime') }}
+          </small>
+        </div>
+
+        <!-- Precio base -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Precio base *
+          </label>
+          <input
+            pInputText
+            type="number"
+            formControlName="base_price"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            min="0"
+            placeholder="0"
+          />
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('base_price')"
+          >
+            {{ getFieldError('base_price') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Estado *
+          </label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-end mt-4">
+        <div class="flex gap-3">
+          <button
+            pButton
+            type="button"
+            class="p-button-outlined p-button-sm border-slate-600 text-slate-200"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancel()"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="submit"
+            class="p-button-sm bg-violet-500 hover:bg-violet-400 text-slate-950 border-0"
+            label="Guardar función"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <p-toast></p-toast>
+</div>

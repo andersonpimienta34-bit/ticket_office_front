@@ -1,0 +1,37 @@
+<div class="h-full flex flex-col bg-slate-950 text-slate-100 border-r border-slate-800">
+  <!-- Header -->
+  <div class="px-4 py-4 border-b border-slate-800 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/40">
+      <i class="pi pi-ticket text-slate-950 text-xl"></i>
+    </div>
+
+    <div class="flex flex-col leading-tight">
+      <span class="text-sm font-semibold uppercase tracking-wide">
+        R-Ticket
+      </span>
+      <span class="text-xs text-slate-300">
+        Gestión de eventos, clientes y tickets
+      </span>
+    </div>
+  </div>
+
+  <!-- Menú -->
+  <div class="flex-1 overflow-y-auto px-2 py-3">
+    <p-panelMenu
+      [model]="items"
+      [style]="{ border: 'none', background: 'transparent' }"
+      class="text-sm [&_.p-panelmenu-header-link]:!bg-slate-900 [&_.p-panelmenu-header-link]:!text-slate-100
+             [&_.p-menuitem-link]:!bg-slate-900 [&_.p-menuitem-link]:!text-slate-100
+             [&_.p-menuitem-link:hover]:!bg-slate-800"
+    ></p-panelMenu>
+  </div>
+
+  <!-- Footer pequeño -->
+  <div class="px-4 py-3 border-t border-slate-800 text-[10px] text-slate-400 flex items-center justify-between">
+    <span class="flex items-center gap-1">
+      <i class="pi pi-bolt text-emerald-400 text-xs"></i>
+      <span>Bienvenido al panel administrativo - </span>
+      <span>{{ year }}</span>
+    </span>
+  </div>
+</div>

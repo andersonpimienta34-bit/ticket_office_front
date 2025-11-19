@@ -1,0 +1,193 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="max-w-4xl mx-auto bg-slate-950 rounded-3xl border border-slate-800 shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 bg-gradient-to-r from-violet-600 to-slate-900 flex items-center justify-between gap-2"
+    >
+      <div class="space-y-1">
+        <h2 class="text-xl font-semibold flex items-center gap-2 text-slate-50">
+          <span
+            class="w-8 h-8 rounded-xl bg-slate-950/40 flex items-center justify-center"
+          >
+            <i class="pi pi-percentage text-violet-200 text-sm"></i>
+          </span>
+          Crear promoción
+        </h2>
+        <p class="text-xs text-violet-100">
+          Define un nuevo código de descuento para tus eventos en R-Ticket.
+        </p>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="px-6 py-6 space-y-6 bg-slate-950"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Nombre -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Nombre de la promoción *
+          </label>
+          <input
+            pInputText
+            formControlName="name"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500"
+            placeholder="Promo apertura, Black Friday..."
+            [class.ng-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+          />
+          <small class="text-red-400 mt-1 text-xs" *ngIf="getFieldError('name')">
+            {{ getFieldError('name') }}
+          </small>
+        </div>
+
+        <!-- Código -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Código *
+          </label>
+          <input
+            pInputText
+            formControlName="code"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500 uppercase"
+            placeholder="APERTURA2025"
+            [class.ng-invalid]="form.get('code')?.invalid && form.get('code')?.touched"
+          />
+          <small class="text-red-400 mt-1 text-xs" *ngIf="getFieldError('code')">
+            {{ getFieldError('code') }}
+          </small>
+        </div>
+
+        <!-- Descuento -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Descuento (%) *
+          </label>
+          <div class="relative">
+            <input
+              pInputText
+              type="number"
+              step="0.01"
+              formControlName="discount_percentage"
+              class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 pr-10 placeholder-slate-500"
+              placeholder="Ej: 15"
+              [class.ng-invalid]="
+                form.get('discount_percentage')?.invalid &&
+                form.get('discount_percentage')?.touched
+              "
+            />
+            <span
+              class="absolute inset-y-0 right-2 flex items-center text-xs text-slate-400"
+            >
+              %
+            </span>
+          </div>
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('discount_percentage')"
+          >
+            {{ getFieldError('discount_percentage') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Estado *
+          </label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full text-sm"
+            [style]="{
+              'background-color': '#020617',
+              color: '#e5e7eb',
+              border: '1px solid #475569'
+            }"
+          ></p-select>
+        </div>
+
+        <!-- Fechas -->
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Fecha inicio *
+          </label>
+          <input
+            pInputText
+            type="date"
+            formControlName="start_date"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50"
+            [class.ng-invalid]="
+              form.get('start_date')?.invalid &&
+              form.get('start_date')?.touched
+            "
+          />
+          <small
+            class="text-red-400 mt-1 text-xs"
+            *ngIf="getFieldError('start_date')"
+          >
+            {{ getFieldError('start_date') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Fecha fin
+          </label>
+          <input
+            pInputText
+            type="date"
+            formControlName="end_date"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50"
+          />
+        </div>
+
+        <!-- Descripción -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="mb-1.5 font-medium text-slate-100 text-sm">
+            Descripción
+          </label>
+          <textarea
+            formControlName="description"
+            rows="3"
+            class="w-full text-sm bg-slate-900 border border-slate-700 text-slate-50 placeholder-slate-500 rounded-md px-3 py-2 resize-y"
+            placeholder="Explica en qué consiste la promoción, condiciones, restricciones, etc."
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex justify-end mt-4">
+        <div class="flex gap-3">
+          <button
+            pButton
+            type="button"
+            class="p-button-outlined p-button-sm border-slate-600 text-slate-200"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancel()"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="submit"
+            class="p-button-sm bg-violet-500 hover:bg-violet-400 text-slate-950 border-0"
+            label="Guardar promoción"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <p-toast></p-toast>
+</div>

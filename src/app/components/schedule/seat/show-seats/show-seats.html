@@ -1,0 +1,206 @@
+<div class="w-full h-full px-4 py-6">
+  <div
+    class="w-full max-w-6xl mx-auto bg-slate-950 border border-slate-800 rounded-3xl shadow-xl overflow-hidden"
+  >
+    <!-- Header -->
+    <div
+      class="px-6 py-4 border-b border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-gradient-to-r from-slate-950 via-slate-900 to-teal-700"
+    >
+      <div class="space-y-1">
+        <div
+          class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/40"
+        >
+          <i class="pi pi-th-large text-teal-200 text-xs"></i>
+          <span
+            class="text-[11px] font-medium text-teal-100 uppercase tracking-wide"
+          >
+            Mapa de asientos
+          </span>
+        </div>
+
+        <h2
+          class="text-xl md:text-2xl font-semibold text-slate-50 flex items-center gap-2"
+        >
+          Asientos
+        </h2>
+        <p class="text-xs md:text-sm text-slate-300">
+          Administra la numeración, tipo y estado de los asientos por función.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 self-stretch md:self-auto">
+        <div class="hidden md:flex flex-col text-right text-xs text-slate-200">
+          <span>Total asientos</span>
+          <span class="text-lg font-semibold text-teal-300">
+            {{ (seats || [])?.length || 0 }}
+          </span>
+        </div>
+
+        <p-button
+          label="Nuevo asiento"
+          icon="pi pi-plus"
+          [routerLink]="['/seats/create']"
+          styleClass="p-button-rounded bg-teal-500 hover:bg-teal-400 text-slate-950 border-0 text-sm"
+        ></p-button>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="px-4 pb-4 pt-3 bg-slate-100">
+      <p-table
+        [value]="seats"
+        [loading]="loading"
+        [paginator]="true"
+        [rows]="10"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} asientos"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        dataKey="id"
+        [rowHover]="true"
+        styleClass="p-datatable-sm"
+        [tableStyle]="{ 'min-width': '70rem', 'background-color': 'white' }"
+      >
+        <ng-template pTemplate="header">
+          <tr class="bg-slate-900">
+            <th class="text-teal-200 text-[11px] uppercase tracking-wide py-3">
+              ID
+            </th>
+            <th class="text-teal-200 text-[11px] uppercase tracking-wide py-3">
+              FUNCIÓN
+            </th>
+            <th class="text-teal-200 text-[11px] uppercase tracking-wide py-3">
+              FILA
+            </th>
+            <th class="text-teal-200 text-[11px] uppercase tracking-wide py-3">
+              NÚMERO
+            </th>
+            <th class="text-teal-200 text-[11px] uppercase tracking-wide py-3">
+              TIPO
+            </th>
+            <th class="text-teal-200 text-[11px] uppercase tracking-wide py-3">
+              MOD. PRECIO
+            </th>
+            <th class="text-teal-200 text-[11px] uppercase tracking-wide py-3">
+              ESTADO ASIENTO
+            </th>
+            <th class="text-teal-200 text-[11px] uppercase tracking-wide py-3">
+              ESTADO
+            </th>
+            <th
+              class="text-center text-teal-200 text-[11px] uppercase tracking-wide py-3"
+            >
+              ACCIONES
+            </th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-seat>
+          <tr class="bg-white hover:bg-slate-50 transition-colors">
+            <td class="text-xs text-slate-700 font-mono py-3">
+              #{{ seat.id }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ seat.show?.event?.name || 'Sin evento' }}<br />
+              <span class="text-[11px] text-slate-500">
+                {{ seat.show?.show_datetime | date: 'dd/MM/yyyy HH:mm' }}
+              </span>
+            </td>
+
+            <td class="text-sm font-semibold text-slate-900 py-3">
+              {{ seat.row }}
+            </td>
+
+            <td class="text-sm font-semibold text-slate-900 py-3">
+              {{ seat.number }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ seat.seat_type || 'General' }}
+            </td>
+
+            <td class="text-xs text-slate-700 py-3">
+              {{ seat.base_price_modifier | percent: '1.0-2' }}
+            </td>
+
+            <td class="py-3">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                [ngClass]="getSeatStatusClasses(seat.seat_status)"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full"
+                  [ngClass]="
+                    seat.seat_status === 'available'
+                      ? 'bg-emerald-500'
+                      : seat.seat_status === 'reserved'
+                      ? 'bg-amber-500'
+                      : seat.seat_status === 'sold'
+                      ? 'bg-sky-500'
+                      : 'bg-rose-500'
+                  "
+                ></span>
+                {{ getSeatStatusLabel(seat.seat_status) }}
+              </span>
+            </td>
+
+            <td class="py-3">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border"
+                [ngClass]="getStatusClasses(seat.status)"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full"
+                  [ngClass]="
+                    seat.status === 'active' ? 'bg-teal-500' : 'bg-zinc-500'
+                  "
+                ></span>
+                {{ getStatusLabel(seat.status) }}
+              </span>
+            </td>
+
+            <td class="text-center py-3">
+              <div class="flex justify-center gap-1.5">
+                <p-button
+                  icon="pi pi-pencil"
+                  [routerLink]="['/seats/update', seat.id]"
+                  styleClass="p-button-rounded p-button-text text-teal-600 hover:bg-teal-50"
+                  pTooltip="Editar"
+                  tooltipPosition="top"
+                ></p-button>
+
+                <p-button
+                  icon="pi pi-trash"
+                  (onClick)="confirmDelete(seat)"
+                  styleClass="p-button-rounded p-button-text text-red-500 hover:bg-red-50"
+                  pTooltip="Eliminar"
+                  tooltipPosition="top"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center p-6 bg-white">
+              <div class="flex flex-col items-center gap-3 text-slate-500">
+                <i class="pi pi-th-large text-4xl text-slate-300"></i>
+                <span class="text-sm">No se encontraron asientos</span>
+                <p-button
+                  label="Crear primer asiento"
+                  icon="pi pi-plus"
+                  [routerLink]="['/seats/create']"
+                  styleClass="p-button-sm p-button-outlined border-teal-500 text-teal-500"
+                ></p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+
+  <p-confirmDialog></p-confirmDialog>
+  <p-toast></p-toast>
+</div>
